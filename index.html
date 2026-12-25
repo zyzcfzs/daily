@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7f7" />
+    <meta name="referrer" content="no-referrer" />
+    <title>朝闻 Daily · 今日总览</title>
+    <meta
+      name="description"
+      content="朝闻 Daily，每天一页。读世界简报、IT 资讯、Hacker News 热帖，浏览微博、头条和知乎榜单、汇率、电影、每日壁纸和历史上的今天。"
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+      try {
+        const saved = localStorage.getItem('zhaowen:theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+          document.documentElement.dataset.manual = 'true';
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./landscape.js"></script>
+    <script defer src="./data.js"></script>
+    <script defer src="./flags.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#feed">跳到今日资讯</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="#all" aria-label="朝闻 Daily 首页"
+          ><img src="./mark.svg" width="38" height="38" alt="" /><span>朝闻</span><em>Daily</em></a
+        >
+        <nav aria-label="资讯分类">
+          <a href="#all" aria-current="page">今日总览</a>
+          <a href="#tech">科技前沿</a>
+          <a href="#charts">热门榜单</a>
+          <a href="#life">生活人文</a>
+        </nav>
+        <div class="actions">
+          <button id="search" aria-haspopup="dialog" aria-label="搜索资讯" title="搜索资讯 (Ctrl / ⌘ + K)">
+            <span data-icon="search"></span><span>搜索资讯</span><kbd>⌘ K</kbd>
+          </button>
+          <button class="icon-btn" id="theme" aria-label="切换主题"><span data-icon="moon"></span></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-label="本地时间与日期">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="almanac">
+          <div class="hello"><span id="sky" data-icon="sun"></span><span id="greeting"></span></div>
+          <time id="clock" aria-live="off">00:00:00</time>
+          <div class="dates">
+            <span><span data-icon="calendar"></span><time id="date"></time></span>
+            <span><span data-icon="lunar"></span><span id="lunar">农历加载中</span></span>
+          </div>
+        </div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <h1 class="sr-only" id="category">今日总览</h1>
+      <div id="feed" data-view="all" tabindex="-1" aria-labelledby="category">
+        <section class="card" id="world"></section>
+        <section class="card" id="hot"></section>
+        <section class="card" id="bing"></section>
+        <section class="card" id="rates"></section>
+        <section class="card" id="toutiao"></section>
+        <section class="card" id="zhihu"></section>
+        <section class="card" id="history"></section>
+        <section class="card" id="it"></section>
+        <section class="card" id="hn"></section>
+        <section class="card" id="movies"></section>
+      </div>
+      <noscript>请在浏览器中启用 JavaScript，以查看时钟和每日资讯。</noscript>
+    </main>
+    <footer class="wrap">
+      <span
+        >内容来自 <a href="https://60s-api.apifox.cn/" target="_blank" rel="noopener noreferrer">60s API</a> ·
+        每日首次打开时更新</span
+      >
+      <a class="back" href="#top">回到顶部 <span data-icon="up"></span></a>
+    </footer>
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="reader-head">
+        <h2 id="reader-title"></h2>
+        <button class="icon-btn" id="close" aria-label="关闭" autofocus><span data-icon="close"></span></button>
+      </div>
+      <div id="query-box" hidden>
+        <span data-icon="search"></span>
+        <input
+          id="query"
+          type="search"
+          placeholder="输入标题、正文或货币名称"
+          autocomplete="off"
+          aria-label="搜索全部栏目"
+        />
+      </div>
+      <div id="read-body"></div>
+    </dialog>
+  </body>
+</html>
